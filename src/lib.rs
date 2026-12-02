@@ -8,6 +8,7 @@
 #![forbid(unsafe_code)]
 
 /// Shell configuration management: modules, templates, hot-reload.
+pub mod modules;
 pub mod sigmaquickshell;
 
 use std::{collections::VecDeque, fmt};
