@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-shell — Desktop shell process: Wayland panel, app launcher widget,
 //! and notification center. Inspired by Quickshell / Waybar / Hyprpanel.
 //!
