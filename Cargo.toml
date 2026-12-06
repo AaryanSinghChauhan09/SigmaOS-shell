@@ -2,6 +2,8 @@
 name = "sigmaos_shell"
 version = "0.1.0"
 edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS shell component"
 description = "Unified Wayland desktop shell process coordinating status bar, app launcher, and notifications"
 
 [lib]
