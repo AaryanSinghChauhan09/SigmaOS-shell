@@ -472,7 +472,7 @@ mod tests {
 
     #[test]
     fn test_global_instance() {
-        let _guard = GLOBAL_TEST_LOCK.lock().unwrap();
+        let _guard = GLOBAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         init_sigmaquickshell();
 
         assert!(get_sigmaquickshell().is_some());
@@ -486,7 +486,7 @@ mod tests {
 
     #[test]
     fn test_convenience_add_module() {
-        let _guard = GLOBAL_TEST_LOCK.lock().unwrap();
+        let _guard = GLOBAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         init_sigmaquickshell();
 
         let module = ShellModule::new(
@@ -506,7 +506,7 @@ mod tests {
 
     #[test]
     fn test_convenience_generate_config() {
-        let _guard = GLOBAL_TEST_LOCK.lock().unwrap();
+        let _guard = GLOBAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         init_sigmaquickshell();
 
         let module = ShellModule::new(
