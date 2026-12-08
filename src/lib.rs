@@ -97,6 +97,72 @@ impl AppLauncher {
         self.apps.push(app);
     }
 
+    /// Scan a directory for `.desktop` files and register entries.
+    /// Parses Name/Exec/Categories/Icon; skips NoDisplay/Hidden/empty Exec.
+    /// Returns number of apps registered.
+    pub fn load_desktop_dir(&mut self, dir: &std::path::Path) -> usize {
+        let mut n = 0;
+        let Ok(entries) = std::fs::read_dir(dir) else {
+            return 0;
+        };
+        for e in entries.flatten() {
+            let p = e.path();
+            if p.extension().and_then(|x| x.to_str()) != Some("desktop") {
+                continue;
+            }
+            let Ok(text) = std::fs::read_to_string(&p) else {
+                continue;
+            };
+            let mut name = String::new();
+            let mut exec = String::new();
+            let mut categories = Vec::new();
+            let mut icon = None;
+            let mut skip = false;
+            let mut in_entry = false;
+            for line in text.lines() {
+                let line = line.trim();
+                if line.starts_with('[') {
+                    in_entry = line == "[Desktop Entry]";
+                    continue;
+                }
+                if !in_entry {
+                    continue;
+                }
+                let Some((k, v)) = line.split_once('=') else {
+                    continue;
+                };
+                match k.trim() {
+                    "Name" => name = v.trim().to_string(),
+                    "Exec" => exec = v.trim().to_string(),
+                    "Categories" => {
+                        categories = v
+                            .split(';')
+                            .map(|c| c.trim().to_string())
+                            .filter(|c| !c.is_empty())
+                            .collect();
+                    }
+                    "Icon" => icon = Some(v.trim().to_string()),
+                    "NoDisplay" | "Hidden" => {
+                        if v.trim() == "true" {
+                            skip = true;
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if skip || name.is_empty() || exec.is_empty() {
+                continue;
+            }
+            let mut app = AppEntry::new(name, exec).with_icon(icon.unwrap_or_default());
+            for c in categories {
+                app = app.with_category(c);
+            }
+            self.register(app);
+            n += 1;
+        }
+        n
+    }
+
     /// Search apps. Fail-fast on empty query. Returns ranked results.
     pub fn search(&self, query: &str) -> Result<Vec<&AppEntry>, ShellError> {
         if query.trim().is_empty() {
@@ -126,7 +192,7 @@ impl AppLauncher {
 
 // ── Notifications ─────────────────────────────────────────────────────────────
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Notification {
     pub id: u32,
     pub app: String,
@@ -198,6 +264,45 @@ impl NotificationCenter {
     pub fn history(&self) -> &[Notification] {
         &self.history
     }
+    /// Persist active + history notifications as JSON.
+    pub fn save(&self, path: &std::path::Path) -> Result<(), String> {
+        #[derive(serde::Serialize)]
+        struct Dump<'a> {
+            next_id: u32,
+            active: Vec<&'a Notification>,
+            history: &'a [Notification],
+        }
+        let dump = Dump {
+            next_id: self.next_id,
+            active: self.notifications.iter().collect(),
+            history: &self.history,
+        };
+        let json = serde_json::to_string_pretty(&dump).map_err(|e| e.to_string())?;
+        std::fs::write(path, json).map_err(|e| format!("{}: {e}", path.display()))
+    }
+
+    /// Load notifications saved by [`Self::save`]. Missing file → empty center.
+    pub fn load(path: &std::path::Path, max_visible: usize) -> Result<Self, String> {
+        #[derive(serde::Deserialize)]
+        struct Dump {
+            next_id: u32,
+            active: Vec<Notification>,
+            history: Vec<Notification>,
+        }
+        if !path.is_file() {
+            return Ok(Self::new(max_visible));
+        }
+        let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let d: Dump =
+            serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+        Ok(Self {
+            next_id: d.next_id,
+            notifications: d.active.into_iter().collect(),
+            history: d.history,
+            max_visible,
+        })
+    }
+
     pub fn count(&self) -> usize {
         self.notifications.len()
     }
