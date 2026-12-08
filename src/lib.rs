@@ -142,11 +142,7 @@ impl AppLauncher {
                             .collect();
                     }
                     "Icon" => icon = Some(v.trim().to_string()),
-                    "NoDisplay" | "Hidden" => {
-                        if v.trim() == "true" {
-                            skip = true;
-                        }
-                    }
+                    "NoDisplay" | "Hidden" if v.trim() == "true" => skip = true,
                     _ => {}
                 }
             }
