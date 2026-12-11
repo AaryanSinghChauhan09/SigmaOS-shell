@@ -1,0 +1,4 @@
+[component]
+name="SigmaOS-shell"
+tier=1
+language="rust"
