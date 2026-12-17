@@ -21,3 +21,7 @@ qmllint qml/
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
 - QML widgets must declare `required property var config` for injection.
 - No hardcoded paths outside `~/.config/sigmaos/` and `~/.local/state/sigmaos/`.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-shell-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
