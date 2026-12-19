@@ -1,6 +1,6 @@
 ---
 name: sigmaos-shell-maintenance
-description: Maintain SigmaOS-shell (system): SigmaOS desktop shell — Quickshell/QML bar, dock, launcher, and notification center with Rust IPC bindings
+description: "Maintain SigmaOS-shell (system): SigmaOS desktop shell — Quickshell/QML bar, dock, launcher, and notification center with Rust IPC bindings"
 ---
 
 # SigmaOS-shell Maintenance & Parity Skill
