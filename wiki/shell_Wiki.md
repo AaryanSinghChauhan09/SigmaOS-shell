@@ -1,47 +1,33 @@
 # SigmaOS-shell Component Wiki
 
-## Overview
-SigmaOS-shell provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+SigmaOS desktop shell — Quickshell/QML bar, dock, launcher, and notification center with Rust IPC bindings
 
-## Principles
-- **Single Responsibility**: Each component has a single well-defined purpose
-- **SigmaOS-shell Abstraction**: Clear abstraction over the component's APIs and functionality
-- **Fail-Fast on SigmaOS-shell Initialization Errors**: Fail-fast principle for initialization errors
-- **Deterministic SigmaOS-shell Setup**: Deterministic initialization and configuration
-- **Clear Abstraction Over SigmaOS-shell APIs**: Well-defined, clear APIs
-- **Composition over Inheritance for SigmaOS-shell extensions**: Use composition patterns for extensions
+## Component contract
 
-## Architecture
-SigmaOS-shell follows a SigmaOS-shell pattern:
-- **SigmaOS-shell Core**: Provides SigmaOS-shell support, SigmaOS-shell management, and SigmaOS-shell tracking
-- **Management**: Supports SigmaOS-shell management, SigmaOS-shell configuration, and SigmaOS-shell lifecycle
-- **Tracking**: Supports SigmaOS-shell status, SigmaOS-shell tracking, and SigmaOS-shell lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-shell configurations or unsupported SigmaOS-shell types
+- **Provides:** desktop-shell-process, wayland-panel, app-launcher-widget, notification-center, qml-shell
+- **Depends on:** sigmaos-shell-config, sigmaos-quickshell, sigmaos-notification-center, sigmaos-live-media
+- **Maturity:** Implemented
+- **Language:** rust+qml
 
-## API
-The component provides the following public APIs:
-- Manage a SigmaOS-shell by given configuration
-- Register a SigmaOS-shell by given name
-- Get SigmaOS-shell status and SigmaOS-shell availability
-- Track SigmaOS-shell management and SigmaOS-shell tracking
-- Error types for SigmaOS-shell failure scenarios or unsupported SigmaOS-shell types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-shell configuration
-2. **Act**: Execute the code under test (SigmaOS-shell init, SigmaOS-shell management)
-3. **Assert**: Verify the expected SigmaOS-shell results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-## Development
-- Follows best practices with clear abstraction boundaries
-- SigmaOS-shell initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-shell failure scenarios
-- Unit tests provided for SigmaOS-shell management and configuration
-- Integration tests for full SigmaOS-shell system with actual SigmaOS-shell integration
+## Development & verification
 
-## TODO
-- Add support for additional SigmaOS-shell types
-- Expand SigmaOS-shell capabilities (SigmaOS-shell features, SigmaOS-shell configurations, SigmaOS-shell tracking)
-- Add lifecycle features (SigmaOS-shell tracking, SigmaOS-shell lifecycle, SigmaOS-shell propagation)
-- Create integration tests with actual SigmaOS-shell systems and SigmaOS-shell integration
-- Implement SigmaOS-shell persistence and SigmaOS-shell state management
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-shell-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
+
+## See Also
+
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*
