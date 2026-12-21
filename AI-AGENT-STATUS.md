@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-shell
 - **Description:** SigmaOS desktop shell — Quickshell/QML bar, dock, launcher, and notification center with Rust IPC bindings
-- **Implementation:** Rust crate — 4 source file(s), ~1516 LOC
+- **Implementation:** Rust — 4 source file(s), ~1516 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust+qml · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: add cargo gate for Rust crate alongside shell tool (2026-12-21)

@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-shell` code, tests, manifests, or doc
 | **Category** | Utilities |
 | **Language** | rust+qml |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 3 |
 | **Provides** | "desktop-shell-process", "wayland-panel", "app-launcher-widget", "notification-center", "qml-shell" |
 | **Depends on** | "sigmaos-shell-config", "sigmaos-quickshell", "sigmaos-notification-center", "sigmaos-live-media" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** Rust bindings pass 11 unit and integration tests; QML layer follows shell-config schema
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** rust-validation.yml
+- **Git State:** `main` @ 1dac615; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
