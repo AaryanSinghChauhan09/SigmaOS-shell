@@ -9,6 +9,11 @@ Machine-readable rules for AI agents working in this repository.
 qmllint qml/
 
 # Runtime: quickshell -p qml/
+# Rust crate (src/ + Cargo.toml) — real implementation alongside the shell tool
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
 ## Rules
