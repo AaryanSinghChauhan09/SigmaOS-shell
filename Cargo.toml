@@ -3,7 +3,7 @@ name = "sigmaos_shell"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Unified Wayland desktop shell process coordinating status bar, app launcher, and notifications"
+description = "SigmaOS desktop shell — Quickshell/QML bar, dock, launcher, and notification center with Rust IPC bindings"
 
 [lib]
 name = "sigmaos_shell"
