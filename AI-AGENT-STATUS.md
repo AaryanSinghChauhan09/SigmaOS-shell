@@ -21,7 +21,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** desktop-shell-process, wayland-panel, app-launcher-widget, notification-center, qml-shell
-- **Depends on:** sigmaos-shell-config, sigmaos-quickshell, sigmaos-notification-center, sigmaos-live-media
+- **Depends on:** SigmaOS-shell-config, SigmaOS-live-media
 
 ## What's next
 
