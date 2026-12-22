@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** desktop-shell-process, wayland-panel, app-launcher-widget, notification-center, qml-shell
+- **Provides:** `desktop-shell-process`, `wayland-panel`, `app-launcher-widget`, `notification-center`, `qml-shell`
 - **Depends on:** sigmaos-shell-config, sigmaos-quickshell, sigmaos-notification-center, sigmaos-live-media
 
 ## What's next
