@@ -4,7 +4,7 @@ SigmaOS desktop shell — Quickshell/QML bar, dock, launcher, and notification c
 
 ## Component contract
 
-- **Provides:** desktop-shell-process, wayland-panel, app-launcher-widget, notification-center, qml-shell
+- **Provides:** `desktop-shell-process`, `wayland-panel`, `app-launcher-widget`, `notification-center`, `qml-shell`
 - **Depends on:** sigmaos-shell-config, sigmaos-quickshell, sigmaos-notification-center, sigmaos-live-media
 - **Maturity:** Implemented
 - **Language:** rust+qml
