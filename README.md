@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # SigmaOS Shell
 
 The SigmaOS desktop shell — a Quickshell/QML layer providing the bar,
@@ -46,24 +45,17 @@ wiki/                  component wiki pages
 - Config via TOML, not hardcoded (declarative config)
 - Loose coupling: widgets expose `required property var config`
 - Fails safe: missing config falls back to defaults
-=======
-# SigmaOS-shell
-
-Shell component for SigmaOS
-
-- **Category:** Developer Tools
-- **Engine:** shell_config
-- **Language:** Rust
 
 ## Build & Test
 
 ```sh
+qmllint qml/            # QML syntax check (requires qmllint)
+quickshell -p qml/      # runtime preview
 cargo build
 cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
-
-Part of the SigmaOS multi-repository component ecosystem.
->>>>>>> origin/main
 
 ## See Also
 
