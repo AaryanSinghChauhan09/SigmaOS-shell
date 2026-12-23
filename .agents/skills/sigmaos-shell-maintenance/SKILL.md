@@ -21,7 +21,7 @@ Use this skill whenever modifying `SigmaOS-shell` code, tests, manifests, or doc
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 3 |
 | **Provides** | "desktop-shell-process", "wayland-panel", "app-launcher-widget", "notification-center", "qml-shell" |
-| **Depends on** | "sigmaos-shell-config", "sigmaos-quickshell", "sigmaos-notification-center", "sigmaos-live-media" |
+| **Depends on** | "SigmaOS-shell-config", "SigmaOS-live-media" |
 
 ## 2. Current Status
 
