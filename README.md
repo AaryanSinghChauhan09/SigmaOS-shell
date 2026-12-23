@@ -76,3 +76,7 @@ Related SigmaOS **Desktop** repositories:
 - [SigmaOS-theme-marketplace](https://github.com/AaryanSinghChauhan09/SigmaOS-theme-marketplace) — SigmaOS theme marketplace
 - [SigmaOS-themes-loops](https://github.com/AaryanSinghChauhan09/SigmaOS-themes-loops) — SigmaOS animated theme loops
 - [SigmaOS-themes-intros](https://github.com/AaryanSinghChauhan09/SigmaOS-themes-intros) — SigmaOS boot & login theme intros
+
+## Depends on
+
+- [SigmaOS-live-media](https://github.com/AaryanSinghChauhan09/SigmaOS-live-media) — Live-media session manager — wallpaper/theme state load, validate, apply, TOML serialization
