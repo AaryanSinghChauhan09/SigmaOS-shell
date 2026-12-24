@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-shell
-- **Description:** SigmaOS desktop shell — Quickshell/QML bar, dock, launcher, and notification center with Rust IPC bindings
+- **Description:** Desktop shell — Quickshell/QML bar, dock, launcher, and notification center with Rust IPC bindings
 - **Implementation:** Rust — 4 source file(s), ~1516 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust+qml · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** chore: sync Cargo.toml description from component manifest (2026-12-22)
-- **Working tree:** clean
+- **Last commit:** skills: add Kali Linux benchmarks to parity skill (2026-12-24)
+- **Working tree:** 6 uncommitted change(s)
 
 ## Connection status
 
