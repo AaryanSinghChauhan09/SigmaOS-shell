@@ -10,7 +10,7 @@ Apply this skill when aligning `SigmaOS-shell` (`Networking, IPC & Protocols`) w
 ## 1. Domain Parity Benchmarks (Internal Reference Only)
 
 - **Debian Benchmark:** Debian `NetworkManager` / `systemd-networkd` / `iproute2` / `nftables` clean separation
-- **Linux Mint Benchmark:** Linux Mint zero-config Wi-Fi/Bluetooth tray UX and offline-friendly diagnostics
+- **Linux Mint Benchmark:** Linux Mint zero-config Wi-Fi/Bluetooth tray UX and Kali unprivileged/bounded packet-capture & network-audit diagnostics
 - **Contract:** `provides`: `desktop-shell-process`, `wayland-panel`, `app-launcher-widget`, `notification-center`, `qml-shell` · `depends_on`: `SigmaOS-shell-config`, `SigmaOS-live-media`
 
 ## 2. Packaging, FHS & Identity Rules
